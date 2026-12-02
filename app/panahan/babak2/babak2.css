@@ -1,0 +1,385 @@
+/* ==========================================================================
+   PANAHAN BABAK 2 PAGE STYLES - HANA HUNT
+   Rules (AIRULE.TXT):
+   1. Terpisah antara TSX dan CSS (babak2.css & page.tsx)
+   3-4. Responsif resolusi mobile landscape, laptop, monitor menggunakan vw/vh
+   5. Landscape only (jangan portrait)
+   6. DILARANG menggunakan satuan px untuk komponen (kecuali background)
+   11. Didalam folder /app/panahan/babak2
+   12. Selector unik berawalan .hh-babak2-*
+   16. ZOOM-LOCK & KONSISTENSI DEVICE
+   ========================================================================== */
+
+.hh-babak2-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #0b2239;
+  background-image: url('/assets/babak2/bg.webp');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  user-select: none;
+  font-family: var(--font-rubik), sans-serif;
+}
+
+/* ==========================================================================
+   QUESTION TAG DI ATAS KARTU (Question_tag.png)
+   ========================================================================== */
+.hh-babak2-question-tag-wrap {
+  position: absolute;
+  top: 16.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58vw;
+  z-index: 22;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0.6vh 1.2vh rgba(0, 0, 0, 0.55));
+}
+
+.hh-babak2-question-tag-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   CONTAINER 3 KARTU PILIHAN (RONDE 1 - 5)
+   ========================================================================== */
+.hh-babak2-cards-container {
+  position: absolute;
+  top: 31vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78vw;
+  height: 54vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5vw;
+  z-index: 20;
+}
+
+.hh-babak2-card-btn {
+  position: relative;
+  width: 19.5vw;
+  height: 46vh;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  filter: drop-shadow(0 1vh 2vh rgba(0, 0, 0, 0.5));
+}
+
+/* Kartu tengah sedikit lebih tinggi seperti screenshot referensi */
+.hh-babak2-card-btn:nth-child(1) {
+  transform: translateY(3vh);
+}
+
+.hh-babak2-card-btn:nth-child(2) {
+  transform: translateY(-2.5vh);
+}
+
+.hh-babak2-card-btn:nth-child(3) {
+  transform: translateY(3vh);
+}
+
+.hh-babak2-card-btn:nth-child(1):hover:not(:disabled),
+.hh-babak2-card-btn:nth-child(3):hover:not(:disabled) {
+  transform: translateY(1.5vh) scale(1.06);
+  filter: drop-shadow(0 0 1.4vw rgba(250, 204, 21, 0.75));
+}
+
+.hh-babak2-card-btn:nth-child(2):hover:not(:disabled) {
+  transform: translateY(-4vh) scale(1.06);
+  filter: drop-shadow(0 0 1.4vw rgba(250, 204, 21, 0.75));
+}
+
+.hh-babak2-card-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.hh-babak2-card-btn:disabled {
+  cursor: default;
+}
+
+.hh-babak2-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   BADGE RONDE & KESEMPATAN MENJAWAB (2 HEARTS)
+   ========================================================================== */
+.hh-babak2-round-badge {
+  position: absolute;
+  bottom: 3vh;
+  left: 3vw;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4vh;
+  background: linear-gradient(180deg, #3d240e 0%, #221306 100%);
+  border: 0.2vw solid #ca8a04;
+  border-radius: 0.9vw;
+  padding: 0.7vh 1.3vw;
+  box-shadow: 0 0.4vh 1vh rgba(0, 0, 0, 0.55);
+}
+
+.hh-babak2-round-text {
+  font-family: var(--font-rubik-one), Impact, sans-serif;
+  font-size: 0.95vw;
+  color: #fef08a;
+  letter-spacing: 0.05vw;
+}
+
+.hh-babak2-hearts {
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+}
+
+.hh-babak2-heart {
+  font-size: 1.15vw;
+  color: #ef4444;
+  filter: drop-shadow(0 0.15vh 0.3vh rgba(0, 0, 0, 0.4));
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.hh-babak2-heart.is-empty {
+  color: #64748b;
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* ==========================================================================
+   POPUP STATUS (BENAR / SALAH)
+   ========================================================================== */
+.hh-babak2-status-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(0.8vw);
+  -webkit-backdrop-filter: blur(0.8vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: hh-babak2-fade 0.25s ease-out;
+}
+
+.hh-babak2-status-img-wrap {
+  position: relative;
+  width: 48vw;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: hh-babak2-stamp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 1.2vh 2.5vh rgba(0, 0, 0, 0.8));
+}
+
+.hh-babak2-status-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   POPUP KETERANGAN & SELESAI
+   ========================================================================== */
+.hh-babak2-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 110;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(0.6vw);
+  -webkit-backdrop-filter: blur(0.6vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: hh-babak2-fade 0.25s ease-out;
+}
+
+.hh-babak2-modal-card {
+  width: 48vw;
+  max-width: 52vw;
+  background: linear-gradient(180deg, #fefae0 0%, #fef08a 100%);
+  border: 0.35vw solid #78350f;
+  border-radius: 1.6vw;
+  padding: 3.5vh 3vw 3vh 3vw;
+  box-sizing: border-box;
+  box-shadow:
+    0 1.2vh 3vh rgba(0, 0, 0, 0.7),
+    inset 0 0.3vh 0.6vh rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: hh-babak2-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hh-babak2-modal-card-img-wrap {
+  width: 11vw;
+  height: 14vh;
+  margin-bottom: 1.8vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0.5vh 1vh rgba(0, 0, 0, 0.35));
+}
+
+.hh-babak2-modal-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hh-babak2-modal-title {
+  font-family: var(--font-rubik-one), Impact, sans-serif;
+  font-size: 1.75vw;
+  color: #78350f;
+  margin: 0 0 1.2vh 0;
+  letter-spacing: 0.04vw;
+}
+
+.hh-babak2-modal-title.is-correct {
+  color: #15803d;
+}
+
+.hh-babak2-modal-title.is-wrong {
+  color: #b91c1c;
+}
+
+.hh-babak2-modal-body {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 1.25vw;
+  font-weight: 700;
+  color: #451a03;
+  line-height: 1.55;
+  margin: 0 0 2.4vh 0;
+  padding: 0 1vw;
+}
+
+.hh-babak2-modal-btn {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  border: 0.22vw solid #14532d;
+  border-radius: 0.8vw;
+  padding: 1vh 3.5vw;
+  cursor: pointer;
+  font-family: var(--font-rubik-one), Impact, sans-serif;
+  font-size: 1.15vw;
+  color: #ffffff;
+  letter-spacing: 0.06vw;
+  text-transform: uppercase;
+  box-shadow:
+    0 0.5vh 1vh rgba(0, 0, 0, 0.3),
+    inset 0 0.15vh 0.3vh rgba(255, 255, 255, 0.6);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.hh-babak2-modal-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   DAUN BERJATUHAN DI LAPISAN PALING ATAS
+   ========================================================================== */
+.hh-babak2-leaves {
+  z-index: 999 !important;
+  pointer-events: none !important;
+}
+
+@keyframes hh-babak2-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hh-babak2-pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes hh-babak2-stamp {
+  0% { transform: scale(0.6) rotate(-4deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ==========================================================================
+   RESPONSIVE ZOOM-LOCK & DEVICE CONSISTENCY (AIRULE.TXT RULE 16)
+   ========================================================================== */
+
+/* Laptop Sedang (1024px - 1366px pada 100% zoom) - Terkunci Seragam */
+@media screen and (min-width: 64em) and (max-width: 90em) {
+  .hh-babak2-question-tag-wrap {
+    width: 58vw;
+  }
+  .hh-babak2-card-btn {
+    width: 19.5vw;
+    height: 46vh;
+  }
+  .hh-babak2-modal-card {
+    width: 48vw;
+    max-width: 52vw;
+  }
+}
+
+/* Monitor / Layar Besar (> 1366px / 90em) - Terkunci Seragam */
+@media screen and (min-width: 90.063em) {
+  .hh-babak2-question-tag-wrap {
+    width: 58vw;
+  }
+  .hh-babak2-card-btn {
+    width: 19.5vw;
+    height: 46vh;
+  }
+  .hh-babak2-modal-card {
+    width: 48vw;
+    max-width: 52vw;
+  }
+}
+
+/* Mobile Landscape Khusus Layar Sentuh Asli (pointer: coarse) */
+@media screen and (max-width: 56.25em) and (orientation: landscape) and (pointer: coarse) {
+  .hh-babak2-question-tag-wrap {
+    width: 62vw;
+    top: 16vh;
+  }
+  .hh-babak2-cards-container {
+    width: 84vw;
+    gap: 4vw;
+    top: 37vh;
+  }
+  .hh-babak2-card-btn {
+    width: 21vw;
+    height: 48vh;
+  }
+  .hh-babak2-modal-card {
+    width: 58vw;
+    max-width: 62vw;
+  }
+  .hh-babak2-modal-body {
+    font-size: 1.5vw;
+  }
+}
+

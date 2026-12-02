@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import AudioToggle from "@/components/audio/AudioToggle";
-import GameTimer from "@/components/timer/GameTimer";
+// import GameTimer from "@/components/timer/GameTimer";
 import GameScore from "@/components/score/GameScore";
 import "./topbar.css";
 
@@ -60,14 +60,14 @@ export default function Topbar({
         </button>
       </div>
 
-      {/* Tengah: Timer + Skor berdampingan */}
+      {/* Tengah: Skor (Timer sementara disembunyikan) */}
       <div className="hh-topbar-center">
-        <GameTimer
+        {/* <GameTimer
           initialSeconds={timerSeconds}
           isRunning={isTimerRunning}
           onTimeUp={onTimeUp}
           onTick={onTick}
-        />
+        /> */}
         <GameScore score={score} />
       </div>
 

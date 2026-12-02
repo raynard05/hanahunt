@@ -1,0 +1,11 @@
+buatkan halaman babak dua tentang pencocokan gambar 
+
+semua asset ada di  D:\hanahunt\assets\babak2
+-bg nya menggunakan \assets\babak2\bg.webp
+- munculkan 3 gambar  tiap ronde nya , dan asset  setiap ronde nya ada di folder seperti roonde1,ronde2, dst
+- munculkan questiobn tag diatas kartu 
+- render topbar , dan skor tetap disimpan dari babak 1 
+- kesempatan menjawab adalah 2 kali jika tetap salah baru ke ronde selanjutnya 
+- bobot benar adalah 5 , dan salah adalah 0 
+- soal hanya satu untuk semua yaitu question tag 
+- ketika pop up benar / salah sudah muncul baru beri pop up keterangan yang sesuai dari screenshot 

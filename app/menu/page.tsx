@@ -57,6 +57,14 @@ export default function MenuPage() {
 
   const handlePlayMenu = (item: { id: string; title: string }) => {
     if (item.id === "wiwiti") {
+      // Pastikan sesi game sebelumnya bersih saat memulai permainan baru dari menu
+      try {
+        localStorage.removeItem("hh_session_babak1");
+        localStorage.removeItem("hh_session_babak2");
+        localStorage.removeItem("hh_babak1_score");
+      } catch {
+        // Ignore
+      }
       // Langsung redirect ke intro babak 1 tanpa cloud transition,
       // animasi cover.webp di intro babak 1 akan langsung berjalan
       router.push("/intro/babak1");

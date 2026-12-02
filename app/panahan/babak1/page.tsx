@@ -165,7 +165,9 @@ export default function PanahanBabak1Page() {
       transitionTimeoutRef.current = null;
     }
     try {
+      localStorage.setItem("hh_babak1_score", String(score));
       localStorage.removeItem("hh_session_babak1");
+      localStorage.removeItem("hh_session_babak2");
     } catch {
       // Ignore
     }

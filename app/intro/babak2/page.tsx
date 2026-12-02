@@ -16,22 +16,15 @@ export default function IntroBabak2Page() {
   const [coverMounted, setCoverMounted] = useState(true);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
 
-  // Simpan progress bahwa player sudah mencapai / sedang di babak 2
+  // Pastikan skor dari Babak 1 tetap terbaca saat masuk ke Babak 2
   useEffect(() => {
     try {
       const existing = localStorage.getItem("hh_session_babak2");
-      if (!existing) {
-        localStorage.setItem(
-          "hh_session_babak2",
-          JSON.stringify({
-            stage: "intro",
-            currentRoundIndex: 0,
-            score: 0,
-            timerSeconds: 1800,
-            chances: 3,
-            updatedAt: Date.now(),
-          })
-        );
+      if (existing) {
+        const parsed = JSON.parse(existing);
+        if (parsed.stage === "intro") {
+          localStorage.removeItem("hh_session_babak2");
+        }
       }
     } catch {
       // Abaikan jika storage disabled
@@ -41,6 +34,8 @@ export default function IntroBabak2Page() {
   const handleConfirmExit = () => {
     try {
       localStorage.removeItem("hh_session_babak2");
+      localStorage.removeItem("hh_session_babak1");
+      localStorage.removeItem("hh_babak1_score");
     } catch {
       // Ignore
     }
