@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import FullscreenPrompt from "@/components/fullscreen/FullscreenPrompt";
 import Topbar from "@/components/topbar/Topbar";
-import ShowQuestion from "@/components/question/ShowQuestion";
 import FallingLeaves from "@/components/leaves/FallingLeaves";
 import ExitConfirmModal from "@/components/exit/ExitConfirmModal";
 import { ROUNDS_DATA } from "./panahan-data";
@@ -69,9 +68,9 @@ export default function PanahanBabak1Page() {
   const [timerSeconds, setTimerSeconds] = useState(1800); // 30 menit default
 
   // State pop up & status
-  const [showQuestionModal, setShowQuestionModal] = useState(true); // Muncul otomatis di awal ronde
-  const [countdown, setCountdown] = useState(3); // Timer 3 detik di dalam popup soal
-  const [popupState, setPopupState] = useState<"benar" | "salah" | "waktuhabis" | "selesai" | null>(null);
+  const [popupState, setPopupState] = useState<
+    "benar" | "salah" | "keterangan" | "waktuhabis" | "selesai" | null
+  >(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false); // Modal konfirmasi keluar
 
   const currentRound = ROUNDS_DATA[currentRoundIndex] || ROUNDS_DATA[0];
@@ -80,6 +79,7 @@ export default function PanahanBabak1Page() {
   const transitionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isTransitioningRef = useRef<boolean>(false);
   const isLoadedRef = useRef<boolean>(false);
+  const isExitingRef = useRef<boolean>(false);
 
   // 1. Muat progress sesi game tersimpan (Restore Session)
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function PanahanBabak1Page() {
 
   // 2. Simpan setiap perubahan progress game ke sesi storage
   useEffect(() => {
-    if (!isLoadedRef.current) return;
+    if (!isLoadedRef.current || isExitingRef.current) return;
     try {
       localStorage.setItem(
         "hh_session_babak1",
@@ -129,18 +129,47 @@ export default function PanahanBabak1Page() {
 
   // Handler tick timer untuk update sisa detik secara berkala
   const handleTimerTick = useCallback((secondsLeft: number) => {
+    if (isExitingRef.current) return;
     setTimerSeconds((prev) => (prev !== secondsLeft ? secondsLeft : prev));
   }, []);
 
   // Konfirmasi Keluar dari Game: Reset Sesi & Kembali ke Menu
   const handleConfirmExit = () => {
+    isExitingRef.current = true;
+    isLoadedRef.current = false;
+    if (transitionTimeoutRef.current) {
+      clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = null;
+    }
     try {
       localStorage.removeItem("hh_session_babak1");
     } catch {
       // Ignore
     }
+    setCurrentRoundIndex(0);
+    setSelectedTarget(null);
+    setScore(0);
+    setChances(3);
+    setTimerSeconds(1800);
+    setPopupState(null);
     setShowExitConfirm(false);
     router.push("/menu");
+  };
+
+  // Lanjut ke Intro Babak 2 setelah Babak 1 selesai
+  const handleGoToBabak2 = () => {
+    isExitingRef.current = true;
+    isLoadedRef.current = false;
+    if (transitionTimeoutRef.current) {
+      clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = null;
+    }
+    try {
+      localStorage.removeItem("hh_session_babak1");
+    } catch {
+      // Ignore
+    }
+    router.push("/intro/babak2");
   };
 
   // Bersihkan timeout jika unmount
@@ -152,31 +181,23 @@ export default function PanahanBabak1Page() {
     };
   }, []);
 
-  // Timer 3 detik untuk modal soal
-  useEffect(() => {
-    let timer: NodeJS.Timeout | null = null;
-    if (showQuestionModal) {
-      setCountdown(3);
-      timer = setInterval(() => {
-        setCountdown((prev) => {
-          if (prev <= 1) {
-            setShowQuestionModal(false);
-            if (timer) clearInterval(timer);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [showQuestionModal, currentRoundIndex]);
-
   // Klik slot lingkaran aksara
   const handleSelectTarget = (targetIndex: number) => {
     if (popupState || isTransitioningRef.current) return;
     setSelectedTarget(targetIndex);
+  };
+
+  // Lanjut setelah popup keterangan ditutup
+  const handleContinueFromKeterangan = () => {
+    const isLastRound = currentRoundIndex >= ROUNDS_DATA.length - 1;
+    if (isLastRound) {
+      setPopupState("selesai");
+    } else {
+      setCurrentRoundIndex((prev) => prev + 1);
+      setSelectedTarget(null);
+      setChances(3);
+      setPopupState(null);
+    }
   };
 
   // Tombol MANAH ditekan
@@ -190,18 +211,9 @@ export default function PanahanBabak1Page() {
       setScore((prev) => prev + 10);
       setPopupState("benar");
 
-      const isLastRound = currentRoundIndex >= ROUNDS_DATA.length - 1;
+      // Setelah popup benar, munculkan popup keterangan sesuai soal
       transitionTimeoutRef.current = setTimeout(() => {
-        if (isLastRound) {
-          setPopupState("selesai");
-        } else {
-          // Berpindah strictly ke ronde berikutnya
-          setCurrentRoundIndex((prev) => prev + 1);
-          setSelectedTarget(null);
-          setChances(3);
-          setPopupState(null);
-          setShowQuestionModal(true); // Pop-up soal baru show up 3 detik
-        }
+        setPopupState("keterangan");
         isTransitioningRef.current = false;
       }, 1200);
     } else {
@@ -209,20 +221,11 @@ export default function PanahanBabak1Page() {
       setChances(nextChances);
       setPopupState("salah");
 
-      // Delay 1.5 detik jika salah, otomatis tutup tanpa tombol
+      // Delay 1.5 detik jika salah
       transitionTimeoutRef.current = setTimeout(() => {
         if (nextChances <= 0) {
-          const isLastRound = currentRoundIndex >= ROUNDS_DATA.length - 1;
-          if (isLastRound) {
-            setPopupState("selesai");
-          } else {
-            // Kesempatan habis di ronde ini, lanjut ke ronde berikutnya
-            setCurrentRoundIndex((prev) => prev + 1);
-            setSelectedTarget(null);
-            setChances(3);
-            setPopupState(null);
-            setShowQuestionModal(true);
-          }
+          // Kesempatan habis (salah terakhir): munculkan popup keterangan
+          setPopupState("keterangan");
         } else {
           // Masih ada sisa kesempatan di ronde ini, tutup popup agar pemain bisa coba lagi
           setSelectedTarget(null);
@@ -244,7 +247,6 @@ export default function PanahanBabak1Page() {
       setSelectedTarget(null);
       setChances(3);
       setPopupState(null);
-      setShowQuestionModal(true);
     }
   };
 
@@ -266,11 +268,23 @@ export default function PanahanBabak1Page() {
       <Topbar
         score={score}
         timerSeconds={timerSeconds}
-        isTimerRunning={!popupState && !showQuestionModal && !showExitConfirm}
+        isTimerRunning={!popupState && !showExitConfirm}
         onTimeUp={handleTimeUp}
         onTick={handleTimerTick}
         onHomeClick={() => setShowExitConfirm(true)}
       />
+
+      {/* Tag Soal di atas sasaran */}
+      <div className="hh-panahan-soal-tag-wrap">
+        <Image
+          src={currentRound.soalTag}
+          alt={`Pitakonan Ronde ${currentRound.round}`}
+          width={1216}
+          height={137}
+          priority
+          className="hh-panahan-soal-tag-img"
+        />
+      </div>
 
       {/* Area Target 6 Lingkaran Panahan */}
       <div className="hh-panahan-targets-container">
@@ -316,14 +330,10 @@ export default function PanahanBabak1Page() {
         </svg>
       )}
 
-      {/* Panel Kontrol Bawah: Show Question, Busur Panah, Tombol MANAH */}
+      {/* Panel Kontrol Bawah: Badge Ronde, Busur Panah, Tombol MANAH */}
       <div className="hh-panahan-bottom-panel">
-        {/* Sisi Kiri: Ikon Show Question & Badge Ronde / Sisa Nyawa */}
+        {/* Sisi Kiri: Badge Ronde / Sisa Nyawa */}
         <div className="hh-panahan-bottom-left">
-          <ShowQuestion
-            isOpen={showQuestionModal}
-            onClick={() => setShowQuestionModal(true)}
-          />
           <div className="hh-panahan-round-badge">
             <span className="hh-panahan-round-text">
               Ronde {currentRound.round} / {ROUNDS_DATA.length}
@@ -377,49 +387,8 @@ export default function PanahanBabak1Page() {
         </div>
       </div>
 
-      {/* Pop Up Soal (Show Question Modal - Berdurasi 3 detik dengan countdown) */}
-      {showQuestionModal && (
-        <div
-          className="hh-panahan-question-modal-overlay"
-          onClick={() => setShowQuestionModal(false)}
-        >
-          <div
-            className="hh-panahan-question-card"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="hh-panahan-question-header">
-              <Image
-                src="/assets/babak1/kotak_pertanyaan.webp"
-                alt="Ikon Pitakonan"
-                width={60}
-                height={60}
-                className="hh-panahan-question-badge-icon"
-              />
-              <h2 className="hh-panahan-question-title">
-                Pitakonan Ronde {currentRound.round}
-              </h2>
-            </div>
-            <p className="hh-panahan-question-body">{currentRound.questionText}</p>
-
-            <div className="hh-panahan-modal-timer-badge">
-              <span className="hh-panahan-modal-timer-text">
-                Miwiti sajrone: <strong>{countdown}s</strong>
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className="hh-panahan-question-btn-close"
-              onClick={() => setShowQuestionModal(false)}
-            >
-              Miwiti Saiki ({countdown}s)
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Pop Up Status Hasil: BENAR, SALAH, WAKTU HABIS */}
-      {popupState && popupState !== "selesai" && (
+      {popupState && popupState !== "selesai" && popupState !== "keterangan" && (
         <div className="hh-panahan-status-popup-overlay">
           <div className="hh-panahan-status-popup-img-wrap">
             <Image
@@ -456,6 +425,43 @@ export default function PanahanBabak1Page() {
         </div>
       )}
 
+      {/* Pop Up Keterangan Aksara Murda (Muncul setelah popup Benar atau popup Salah terakhir) */}
+      {popupState === "keterangan" && (
+        <div className="hh-panahan-question-modal-overlay">
+          <div className="hh-panahan-question-card">
+            <div className="hh-panahan-keterangan-aksara-wrap">
+              <Image
+                src={
+                  currentRound.options.find(
+                    (opt) => opt.index === currentRound.correctAnswer
+                  )?.image || currentRound.options[0].image
+                }
+                alt={currentRound.explanationTitle}
+                width={120}
+                height={120}
+                priority
+                className="hh-panahan-keterangan-aksara-img"
+              />
+            </div>
+            <h2 className="hh-panahan-keterangan-title">
+              {currentRound.explanationTitle}
+            </h2>
+            <p className="hh-panahan-keterangan-text">
+              {currentRound.explanationText}
+            </p>
+            <button
+              type="button"
+              className="hh-panahan-question-btn-close"
+              onClick={handleContinueFromKeterangan}
+            >
+              {currentRoundIndex >= ROUNDS_DATA.length - 1
+                ? "Rampung"
+                : "Lanjut menyang Ronde Sabanjure"}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Pop Up Game Selesai (Ronde 7 Tuntas) */}
       {popupState === "selesai" && (
         <div className="hh-panahan-status-popup-overlay">
@@ -469,23 +475,16 @@ export default function PanahanBabak1Page() {
             <button
               type="button"
               className="hh-panahan-question-btn-close"
-              onClick={() => {
-                try {
-                  localStorage.removeItem("hh_session_babak1");
-                } catch {
-                  // Ignore
-                }
-                router.push("/menu");
-              }}
+              onClick={handleGoToBabak2}
             >
-              Bali menyang Menu Utama
+              Lanjut menyang Babak 2
             </button>
           </div>
         </div>
       )}
 
       {/* Daun Berjatuhan di Lapisan Paling Atas */}
-      <FallingLeaves className="hh-intro-leaves" />
+      <FallingLeaves className="hh-panahan-leaves" />
 
       {/* Pop Up Konfirmasi Metu Saka Game (Jawa Ngoko) */}
       <ExitConfirmModal

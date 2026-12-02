@@ -127,10 +127,10 @@ export default function IntroBabak1Page() {
 
       {/* Konten Utama Intro Babak 1 (Tanpa Tambahan Teks Apapun) */}
       <div className="hh-intro-content">
-        {/* Title Babak 1 dari assets/sinopsis/babak1/title.webp */}
+        {/* Title Babak 1 dari assets/sinopsis/babak1/title_rev.webp */}
         <div className="hh-intro-title-wrap">
           <Image
-            src="/assets/sinopsis/babak1/title.webp"
+            src="/assets/sinopsis/babak1/title_rev.webp"
             alt="Judul Babak 1"
             width={888}
             height={109}
@@ -139,10 +139,10 @@ export default function IntroBabak1Page() {
           />
         </div>
 
-        {/* Deskripsi / Papan Sinopsis Babak 1 dari assets/sinopsis/babak1/desc.webp */}
+        {/* Deskripsi / Papan Sinopsis Babak 1 dari assets/sinopsis/babak1/desc_rev.webp */}
         <div className="hh-intro-desc-wrap">
           <Image
-            src="/assets/sinopsis/babak1/desc.webp"
+            src="/assets/sinopsis/babak1/desc_rev.webp"
             alt="Sinopsis Babak 1"
             width={1683}
             height={947}
