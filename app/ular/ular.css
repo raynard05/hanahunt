@@ -1,0 +1,395 @@
+.hh-ular-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Rubik One", sans-serif;
+  background-color: #162e1e;
+}
+
+/* Background hanya boleh menggunakan % / px sesuai AIRULE */
+.hh-ular-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("/assets/ular/ularbg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.hh-ular-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 26, 18, 0.35);
+  z-index: 1;
+}
+
+/* Top bar wrapper */
+.hh-ular-topbar-wrap {
+  position: relative;
+  z-index: 20;
+  width: 100vw;
+}
+
+/* Instruction & Round Info Bar */
+.hh-ular-hud {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5vw;
+  width: 82vw;
+  margin: 14.5vh auto 0;
+  padding: 0.9vh 1.8vw;
+  background: rgba(24, 48, 34, 0.86);
+  border: 0.22vw solid #d4a84f;
+  border-radius: 1.1vw;
+  box-shadow: 0 0.5vh 1.4vh rgba(0, 0, 0, 0.4);
+}
+
+.hh-ular-instruction {
+  font-size: 1.15vw;
+  line-height: 1.3;
+  color: #fff6dc;
+  margin: 0;
+  text-shadow: 0 0.15vh 0.3vh rgba(0, 0, 0, 0.6);
+}
+
+.hh-ular-round-pill {
+  flex-shrink: 0;
+  padding: 0.55vh 1.2vw;
+  background: linear-gradient(135deg, #f3c65f, #d48c2a);
+  color: #2b1804;
+  border-radius: 0.8vw;
+  font-size: 1.05vw;
+  white-space: nowrap;
+  box-shadow: 0 0.25vh 0.6vh rgba(0, 0, 0, 0.35);
+}
+
+/* Arena Permainan Ular */
+.hh-ular-arena-wrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 65vh;
+  margin-top: 1.5vh;
+}
+
+.hh-ular-arena {
+  position: relative;
+  width: 68vw;
+  height: 62vh;
+  background: rgba(18, 40, 26, 0.78);
+  border: 0.35vw solid #e0b354;
+  border-radius: 1.4vw;
+  box-shadow:
+    inset 0 0 3vw rgba(0, 0, 0, 0.45),
+    0 1vh 2.5vh rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(12, 1fr);
+}
+
+/* Grid subtle pattern */
+.hh-ular-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 5% 8.3333%;
+  pointer-events: none;
+}
+
+/* Snake Segments (Custom Asset) */
+.hh-ular-segment {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.hh-ular-body {
+  width: 82%;
+  height: 82%;
+  border-radius: 35%;
+  background: radial-gradient(circle at 30% 30%, #7be36b, #2e8b3c 75%, #1c5925);
+  border: 0.14vw solid #14421b;
+  box-shadow: 0 0.2vh 0.4vh rgba(0, 0, 0, 0.4);
+}
+
+.hh-ular-head {
+  width: 94%;
+  height: 94%;
+  border-radius: 42%;
+  background: radial-gradient(circle at 32% 30%, #96f279, #349c43 75%, #1e6328);
+  border: 0.16vw solid #0f3815;
+  box-shadow: 0 0.3vh 0.6vh rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hh-ular-head.dir-RIGHT { transform: rotate(0deg); }
+.hh-ular-head.dir-DOWN { transform: rotate(90deg); }
+.hh-ular-head.dir-LEFT { transform: rotate(180deg); }
+.hh-ular-head.dir-UP { transform: rotate(270deg); }
+
+.hh-ular-eyes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 62%;
+  margin-left: 25%;
+}
+
+.hh-ular-eye {
+  width: 0.55vw;
+  height: 0.55vw;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.08vw;
+}
+
+.hh-ular-pupil {
+  width: 0.28vw;
+  height: 0.28vw;
+  background: #111111;
+  border-radius: 50%;
+}
+
+.hh-ular-tongue {
+  position: absolute;
+  right: -0.45vw;
+  width: 0.55vw;
+  height: 0.16vw;
+  background: #ff4d4d;
+  border-radius: 0.1vw;
+}
+
+/* Aksara Food Items */
+.hh-ular-food {
+  position: relative;
+  z-index: 4;
+  width: 102%;
+  height: 102%;
+  margin: auto;
+  border-radius: 0.65vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: hh-ular-float 1.8s ease-in-out infinite;
+}
+
+.hh-ular-food.is-murda {
+  background: linear-gradient(145deg, #fff8e6, #f5dca0);
+  border: 0.16vw solid #d4942a;
+  color: #1f1406;
+  box-shadow: 0 0.25vh 0.7vh rgba(245, 200, 90, 0.45);
+}
+
+.hh-ular-food.is-legena-red {
+  background: linear-gradient(145deg, #ff4d4d, #b81414);
+  border: 0.16vw solid #ffd1d1;
+  color: #ffffff;
+  box-shadow: 0 0.25vh 0.8vh rgba(255, 60, 60, 0.55);
+}
+
+.hh-ular-food-java {
+  font-size: 1.85vw;
+  line-height: 1;
+}
+
+.hh-ular-food-latin {
+  font-size: 0.78vw;
+  line-height: 1;
+  margin-top: 0.15vh;
+  opacity: 0.9;
+}
+
+@keyframes hh-ular-float {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* Analog Joystick di Pojok Kanan Bawah */
+.hh-ular-analog-wrap {
+  position: fixed;
+  right: 2.2vw;
+  bottom: 2.8vh;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6vh;
+}
+
+.hh-ular-analog-base {
+  position: relative;
+  width: 9.5vw;
+  height: 9.5vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(35, 68, 48, 0.9), rgba(14, 30, 20, 0.95));
+  border: 0.28vw solid #e0b354;
+  box-shadow: 0 0.6vh 1.8vh rgba(0, 0, 0, 0.6);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hh-ular-analog-knob {
+  width: 3.8vw;
+  height: 3.8vw;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f6cc68, #c97f1d);
+  border: 0.18vw solid #fff4d2;
+  box-shadow: 0 0.3vh 0.8vh rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: transform 0.06s linear;
+}
+
+.hh-ular-analog-dir {
+  position: absolute;
+  color: rgba(255, 240, 195, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0.2vw;
+}
+
+.hh-ular-analog-dir.up { top: 0.35vw; left: 50%; transform: translateX(-50%); }
+.hh-ular-analog-dir.down { bottom: 0.35vw; left: 50%; transform: translateX(-50%); }
+.hh-ular-analog-dir.left { left: 0.35vw; top: 50%; transform: translateY(-50%); }
+.hh-ular-analog-dir.right { right: 0.35vw; top: 50%; transform: translateY(-50%); }
+
+.hh-ular-analog-label {
+  font-size: 0.78vw;
+  color: #f7e4b4;
+  text-shadow: 0 0.15vh 0.3vh rgba(0, 0, 0, 0.8);
+}
+
+/* Modal / Pop-up */
+.hh-ular-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(8, 18, 12, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw;
+}
+
+.hh-ular-modal-card {
+  width: 38vw;
+  max-width: 90vw;
+  background: linear-gradient(160deg, #21422d, #13281b);
+  border: 0.3vw solid #e5b85c;
+  border-radius: 1.5vw;
+  padding: 3vh 2.5vw;
+  text-align: center;
+  color: #fff8e7;
+  box-shadow: 0 1.5vh 4vh rgba(0, 0, 0, 0.65);
+}
+
+.hh-ular-modal-title {
+  font-size: 1.85vw;
+  margin: 0 0 1.5vh;
+  color: #ffd56b;
+}
+
+.hh-ular-modal-title.is-wrong {
+  color: #ff6b6b;
+}
+
+.hh-ular-modal-body {
+  font-size: 1.1vw;
+  line-height: 1.5;
+  margin: 0 0 2.5vh;
+  color: #f2ead3;
+}
+
+.hh-ular-modal-actions {
+  display: flex;
+  gap: 1.2vw;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hh-ular-modal-btn {
+  padding: 1.1vh 2.2vw;
+  font-family: "Rubik One", sans-serif;
+  font-size: 1.05vw;
+  color: #2b1804;
+  background: linear-gradient(135deg, #f7cf6c, #d98d26);
+  border: 0.16vw solid #fff1c2;
+  border-radius: 0.9vw;
+  cursor: pointer;
+  box-shadow: 0 0.4vh 1vh rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.hh-ular-modal-btn:hover {
+  transform: scale(1.04);
+}
+
+.hh-ular-modal-btn.is-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff5d9;
+  border-color: rgba(255, 241, 194, 0.45);
+}
+
+/* Zoom-lock: Mobile Landscape hanya aktif jika pointer coarse */
+@media (pointer: coarse) and (max-width: 950px) and (orientation: landscape) {
+  .hh-ular-instruction {
+    font-size: 1.45vw;
+  }
+  .hh-ular-round-pill {
+    font-size: 1.3vw;
+  }
+  .hh-ular-arena {
+    width: 72vw;
+    height: 70vh;
+  }
+  .hh-ular-analog-base {
+    width: 12vw;
+    height: 12vw;
+  }
+  .hh-ular-analog-knob {
+    width: 4.8vw;
+    height: 4.8vw;
+  }
+  .hh-ular-modal-card {
+    width: 52vw;
+  }
+  .hh-ular-modal-title {
+    font-size: 2.4vw;
+  }
+  .hh-ular-modal-body,
+  .hh-ular-modal-btn {
+    font-size: 1.5vw;
+  }
+}

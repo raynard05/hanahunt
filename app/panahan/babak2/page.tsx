@@ -283,22 +283,31 @@ export default function PanahanBabak2Page() {
         </div>
       )}
 
-      {/* Pop Up Babak 2 Selesai */}
+      {/* Pop Up Babak 2 Selesai -> Ajakan Mini Game Ular */}
       {popupState === "selesai" && (
         <div className="hh-babak2-modal-overlay">
           <div className="hh-babak2-modal-card">
             <h2 className="hh-babak2-modal-title">Sugeng! Babak 2 Rampung</h2>
             <p className="hh-babak2-modal-body">
-              Sampeyan wis ngrampungake kabeh 5 ronde pencocokan gambar Aksara Murda!
+              Sampeyan wis ngrampungake kabeh 5 ronde milih gambar Aksara Murda!
               <br />
               Total Skor Sampeyan: <strong>{score}</strong>
+              <br />
+              <br />
+              Ayo terusake menyang <strong>Mini Game Ula</strong>! Ing dolanan iki,
+              sampeyan kudu ngarahake ula supaya mung mangan{" "}
+              <strong>Aksara Murda</strong> wae lan aja nganti mangan{" "}
+              <strong>Aksara Legena</strong>.
             </p>
             <button
               type="button"
               className="hh-babak2-modal-btn"
-              onClick={handleConfirmExit}
+              onClick={() => {
+                localStorage.removeItem("hh_session_babak2");
+                router.push("/ular");
+              }}
             >
-              Bali menyang Menu Utama
+              Mainake Game Ula
             </button>
           </div>
         </div>

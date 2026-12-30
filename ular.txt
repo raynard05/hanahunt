@@ -1,0 +1,18 @@
+buatkan halaman game ular yang makan huruf aksara ,
+semua asset ada di public/assets/ular
+
+bg nya menggunakan bgular.webp 
+asset ular nya buatkan sendiri karna kami tidak punya asset itu 
+baca juga aturan main dan konsep di file word nya 
+
+Alur permainan ular
+1. Jika siswa memakan aksara yang benar makan ular tidak ada masalah.
+2. Jika siswa memakan aksara yang berwana merah, ular akan menolak dan muncul pop up "salah"
+
+
+render top bar pula sesuai , skor juga dalam top bar 
+
+
+buatkan analog di pojok kanan bawah untuk menggerakkan ular
+
+
