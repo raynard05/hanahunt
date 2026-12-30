@@ -46,7 +46,7 @@
   justify-content: space-between;
   gap: 1.5vw;
   width: 82vw;
-  margin: 14.5vh auto 0;
+  margin: 16.5vh auto 0;
   padding: 0.9vh 1.8vw;
   background: rgba(24, 48, 34, 0.86);
   border: 0.22vw solid #d4a84f;
@@ -81,14 +81,14 @@
   align-items: center;
   justify-content: center;
   width: 100vw;
-  height: 65vh;
-  margin-top: 1.5vh;
+  height: 68vh;
+  margin-top: 1.8vh;
 }
 
 .hh-ular-arena {
   position: relative;
-  width: 68vw;
-  height: 62vh;
+  width: 70vw;
+  height: 66vh;
   background: rgba(18, 40, 26, 0.78);
   border: 0.35vw solid #e0b354;
   border-radius: 1.4vw;
@@ -124,8 +124,8 @@
 }
 
 .hh-ular-body {
-  width: 82%;
-  height: 82%;
+  width: 2.3vw;
+  height: 2.3vw;
   border-radius: 35%;
   background: radial-gradient(circle at 30% 30%, #7be36b, #2e8b3c 75%, #1c5925);
   border: 0.14vw solid #14421b;
@@ -133,8 +133,8 @@
 }
 
 .hh-ular-head {
-  width: 94%;
-  height: 94%;
+  width: 2.6vw;
+  height: 2.6vw;
   border-radius: 42%;
   background: radial-gradient(circle at 32% 30%, #96f279, #349c43 75%, #1e6328);
   border: 0.16vw solid #0f3815;
@@ -364,15 +364,24 @@
 
 /* Zoom-lock: Mobile Landscape hanya aktif jika pointer coarse */
 @media (pointer: coarse) and (max-width: 950px) and (orientation: landscape) {
+  .hh-ular-hud {
+    width: 88vw;
+    margin: 16vh auto 0;
+    padding: 0.8vh 1.6vw;
+  }
   .hh-ular-instruction {
-    font-size: 1.45vw;
+    font-size: 1.35vw;
   }
   .hh-ular-round-pill {
-    font-size: 1.3vw;
+    font-size: 1.2vw;
+  }
+  .hh-ular-arena-wrap {
+    height: 66vh;
+    margin-top: 1.5vh;
   }
   .hh-ular-arena {
     width: 72vw;
-    height: 70vh;
+    height: 64vh;
   }
   .hh-ular-analog-base {
     width: 12vw;
