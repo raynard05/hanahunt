@@ -478,6 +478,13 @@ export default function UlarGamePage() {
               <button
                 type="button"
                 className="hh-ular-modal-btn"
+                onClick={() => router.push("/intro/babak3")}
+              >
+                Lanjut menyang Babak 3
+              </button>
+              <button
+                type="button"
+                className="hh-ular-modal-btn is-secondary"
                 onClick={() => {
                   setScore(0);
                   startRound(0);

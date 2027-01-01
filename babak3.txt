@@ -1,0 +1,15 @@
+buatkan halaman babak 3 , semua asset ada di public/assets/babak3
+
+bg menggunakan bglapangan.webp 
+render komponen top bar dan skor nya 
+skor benar 5 , percobaan hanya 2 kali kalo salah 
+render pop up benar dan salah nya
+baca fike muatan materi docx bagian babak permainan ketiga untuk memahami konteks, konsep, alur  game  babak 3
+animasikan potongan daun jika terkena sapu , sapu render di pinggir kanan default nya jika menyapu dauunnya beranimasi bergerak natural sesuai arah sapu dan berikans sound interaktif 
+sapu cukup di hold saja bergerak melayang dan bisa menyapu lapangannya   
+semua kata kunci yang di bold pada screenshot prompt atau file docx nya
+perhatikan kerapian penataan aset kepada semua responsive 
+
+
+
+tambahkan pop up kalimat perintah yang ada di docx atau ss prompt 

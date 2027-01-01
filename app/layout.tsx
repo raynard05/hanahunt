@@ -22,6 +22,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 import { CloudTransitionProvider } from "@/components/cloud/CloudTransitionProvider";
 import ScreenGuard from "@/components/screenguard/ScreenGuard";
+import GlobalClickSound from "@/components/audio/GlobalClickSound";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -47,6 +48,7 @@ export default function RootLayout({
       className={`${rubik.variable} ${rubikOne.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <GlobalClickSound />
         <ScreenGuard />
         <CloudTransitionProvider>
           {children}

@@ -1,0 +1,353 @@
+.hh-babak3-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  font-family: var(--font-rubik-one), var(--font-rubik), sans-serif;
+  background-color: #1c3520;
+}
+
+/* Background hanya boleh menggunakan % / px sesuai AIRULE */
+.hh-babak3-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("/assets/babak3/bglapangan.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.hh-babak3-topbar-wrap {
+  position: relative;
+  z-index: 25;
+  width: 100vw;
+}
+
+/* HUD Info Bar */
+.hh-babak3-hud {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5vw;
+  width: 84vw;
+  margin: 16.5vh auto 0;
+  padding: 0.9vh 1.8vw;
+  background: rgba(24, 48, 34, 0.88);
+  border: 0.22vw solid #d4a84f;
+  border-radius: 1.1vw;
+  box-shadow: 0 0.5vh 1.4vh rgba(0, 0, 0, 0.4);
+}
+
+.hh-babak3-hud-text {
+  font-size: 1.1vw;
+  color: #fff6dc;
+  margin: 0;
+}
+
+.hh-babak3-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  flex-shrink: 0;
+}
+
+.hh-babak3-round-pill {
+  padding: 0.5vh 1.1vw;
+  background: linear-gradient(135deg, #f3c65f, #d48c2a);
+  color: #2b1804;
+  border-radius: 0.8vw;
+  font-size: 1.45vw;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hh-babak3-hearts {
+  display: flex;
+  align-items: center;
+  gap: 0.35vw;
+}
+
+.hh-babak3-heart {
+  color: #ff4d4d;
+  width: 1.5vw;
+  height: 1.5vw;
+  filter: drop-shadow(0 0.2vh 0.3vh rgba(0, 0, 0, 0.4));
+}
+
+.hh-babak3-heart.is-empty {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* Area Lapangan Menyapu Daun */
+.hh-babak3-field {
+  position: relative;
+  z-index: 10;
+  width: 78vw;
+  height: 61vh;
+  margin: 1.5vh auto 0;
+  border-radius: 1.5vw;
+  touch-action: none;
+}
+
+/* Aksara Murda Tersembunyi di bawah tumpukan daun */
+.hh-babak3-hidden-aksara {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 8.5vw;
+  height: 8.5vw;
+  border-radius: 1.4vw;
+  background: linear-gradient(145deg, #fff8e6, #f5dca0);
+  border: 0.3vw solid #d4942a;
+  box-shadow: 0 0.8vh 2vh rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hh-babak3-hidden-aksara.is-revealed {
+  animation: hh-babak3-pulse 1.3s ease-in-out infinite;
+  box-shadow: 0 0 2.2vw rgba(255, 215, 90, 0.85);
+}
+
+.hh-babak3-hidden-aksara:hover.is-revealed {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.hh-babak3-aksara-java {
+  font-size: 3.4vw;
+  line-height: 1;
+  color: #241505;
+}
+
+.hh-babak3-aksara-name {
+  font-size: 1.45vw;
+  line-height: 1.4;
+  margin-top: 0.4vh;
+  color: #7c4a0c;
+}
+
+@keyframes hh-babak3-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* Potongan Daun */
+.hh-babak3-leaf {
+  position: absolute;
+  width: 7.5vw;
+  height: auto;
+  pointer-events: none;
+  z-index: 6;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  filter: drop-shadow(0 0.4vh 0.6vh rgba(0, 0, 0, 0.35));
+}
+
+/* Sapu (default di pinggir kanan, hold untuk melayang & menyapu) */
+.hh-babak3-broom {
+  position: fixed;
+  z-index: 30;
+  width: 11vw;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 0.8vh 1.2vh rgba(0, 0, 0, 0.5));
+  transition: transform 0.15s ease;
+}
+
+.hh-babak3-broom.is-holding {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) rotate(-18deg) scale(1.08);
+  transition: none;
+}
+
+.hh-babak3-broom.is-idle {
+  right: 2vw;
+  bottom: 8vh;
+  transform: rotate(-12deg);
+  animation: hh-babak3-broom-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes hh-babak3-broom-bob {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-8deg) translateY(-1vh); }
+}
+
+/* Modal / Pop-up */
+.hh-babak3-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(8, 18, 12, 0.74);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw;
+}
+
+.hh-babak3-modal-card {
+  width: 46vw;
+  max-width: 92vw;
+  background: linear-gradient(160deg, #21422d, #13281b);
+  border: 0.3vw solid #e5b85c;
+  border-radius: 1.5vw;
+  padding: 3vh 2.5vw;
+  text-align: center;
+  color: #fff8e7;
+  box-shadow: 0 1.5vh 4vh rgba(0, 0, 0, 0.65);
+}
+
+.hh-babak3-modal-title {
+  font-size: 1.75vw;
+  margin: 0 0 1.4vh;
+  color: #ffd56b;
+}
+
+.hh-babak3-modal-title.is-wrong {
+  color: #ff6b6b;
+}
+
+.hh-babak3-modal-title.is-correct {
+  color: #79f285;
+}
+
+.hh-babak3-modal-aksara-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2vh 2.2vw;
+  margin-bottom: 1.5vh;
+  background: linear-gradient(145deg, #fff8e6, #f5dca0);
+  border: 0.22vw solid #d4942a;
+  border-radius: 1vw;
+  color: #241505;
+}
+
+.hh-babak3-modal-aksara-java {
+  font-size: 3vw;
+  line-height: 1;
+}
+
+.hh-babak3-modal-aksara-name {
+  font-size: 0.95vw;
+  margin-top: 0.3vh;
+}
+
+.hh-babak3-modal-body {
+  font-size: 1.05vw;
+  line-height: 1.5;
+  margin: 0 0 2vh;
+  color: #f2ead3;
+}
+
+.hh-babak3-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+  margin-bottom: 1vh;
+}
+
+.hh-babak3-option-btn {
+  width: 100%;
+  padding: 1.3vh 1.6vw;
+  font-family: var(--font-rubik-one), var(--font-rubik), sans-serif;
+  font-size: 1.45vw;
+  line-height: 1.4;
+  text-align: left;
+  color: #fff8e7;
+  background: rgba(255, 255, 255, 0.1);
+  border: 0.18vw solid rgba(229, 184, 92, 0.55);
+  border-radius: 0.9vw;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.hh-babak3-option-btn:hover {
+  background: rgba(229, 184, 92, 0.25);
+  transform: scale(1.015);
+}
+
+.hh-babak3-modal-btn {
+  padding: 1.1vh 2.2vw;
+  font-family: var(--font-rubik-one), var(--font-rubik), sans-serif;
+  font-size: 1.05vw;
+  color: #2b1804;
+  background: linear-gradient(135deg, #f7cf6c, #d98d26);
+  border: 0.16vw solid #fff1c2;
+  border-radius: 0.9vw;
+  cursor: pointer;
+  box-shadow: 0 0.4vh 1vh rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.hh-babak3-modal-btn:hover {
+  transform: scale(1.04);
+}
+
+.hh-babak3-status-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+}
+
+.hh-babak3-status-img {
+  width: 34vw;
+  max-width: 82vw;
+  max-height: 58vh;
+  object-fit: contain;
+  filter: drop-shadow(0 1.2vh 2.5vh rgba(0, 0, 0, 0.65));
+}
+
+/* Zoom-lock: Mobile Landscape hanya aktif jika pointer coarse */
+@media (pointer: coarse) and (max-width: 950px) and (orientation: landscape) {
+  .hh-babak3-hud {
+    width: 88vw;
+    margin: 19vh auto 0;
+    padding: 0.7vh 1.5vw;
+  }
+  .hh-babak3-hud-text {
+    font-size: 1.25vw;
+  }
+  .hh-babak3-round-pill {
+    font-size: 1.15vw;
+  }
+  .hh-babak3-field {
+    width: 82vw;
+    height: 58vh;
+  }
+  .hh-babak3-leaf {
+    width: 8.5vw;
+  }
+  .hh-babak3-broom {
+    width: 9.2vw;
+    max-height: 41.4vh;
+  }
+  .hh-babak3-broom.is-idle {
+    right: 2vw;
+    bottom: 6vh;
+  }
+  .hh-babak3-modal-card {
+    width: 58vw;
+  }
+  .hh-babak3-modal-title {
+    font-size: 2.2vw;
+  }
+  .hh-babak3-modal-body,
+  .hh-babak3-option-btn,
+  .hh-babak3-modal-btn {
+    font-size: 1.35vw;
+  }
+}

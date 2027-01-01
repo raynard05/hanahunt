@@ -1,0 +1,4 @@
+buatkan halaman intro babak 3 yaitu clone dari babak 1 cuman diganti desc asset dan title nya dengan yang ada di /home/raynardaurelio/.gemini/antigravity/scratch/hanahunt/public/assets/sinopsis/babak3/ 
+kemudian ketika lanjut ke halaman berikut nya adalah game babak 3 nya yang sudah jadi  
+
+tidak perlu menambahkan teks desc atau teks tambahan karna sudah ada semua
